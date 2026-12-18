@@ -58,7 +58,11 @@ const BANNER = String.raw`
 
 function welcome() {
   const done = quest.progress().filter((s) => s.done).length;
-  const lines = [...BANNER.split('\n').slice(1).map((t) => line(t, 'accent')), line('')];
+  const narrow = window.innerWidth < 640;
+  const banner = narrow
+    ? [String.raw`   /\  /\    Т Я Н Ь - Ш А Н Ь - 8 6`, String.raw`  /  \/  \   обсерватория «Пик» · 3400 м`, String.raw` /   /    \  ночная смена`]
+    : BANNER.split('\n').slice(1);
+  const lines = [...banner.map((t) => line(t, 'accent')), line('')];
   if (done === 0) {
     lines.push(line('Оператор Асан пропал. Радиотелескоп поймал странный сигнал.'));
     lines.push({
