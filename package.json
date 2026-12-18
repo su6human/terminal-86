@@ -1,0 +1,11 @@
+{
+  "name": "terminal-86",
+  "version": "1.0.0",
+  "description": "ТЯНЬ-ШАНЬ-86 — терминал в браузере с виртуальной ФС и квестом",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
