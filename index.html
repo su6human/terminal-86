@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Защита в глубину: даже если HTML попадёт на страницу, inline-скрипты и обработчики не выполнятся -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ТЯНЬ-ШАНЬ-86 · терминал обсерватории</title>
+    <meta name="description" content="Терминал в браузере: виртуальная файловая система, свои команды и текстовый квест «Сигнал с пика»." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23061208'/%3E%3Cpath d='M4 24 12 10l4 6 3-4 9 12z' fill='%238cff9e'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="theme-green">
+    <div class="room">
+      <div class="monitor">
+        <div class="tube">
+          <main id="screen" class="screen" tabindex="-1">
+            <div id="output" class="output" role="log" aria-live="polite"></div>
+            <div id="input-line" class="input-line">
+              <label id="prompt" class="prompt" for="input"></label>
+              <input
+                id="input"
+                class="input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                enterkeyhint="send"
+                aria-label="Команда"
+              />
+            </div>
+          </main>
+          <div class="scanlines" aria-hidden="true"></div>
+          <div class="vignette" aria-hidden="true"></div>
+          <canvas id="matrix" class="matrix" hidden aria-hidden="true"></canvas>
+        </div>
+        <div class="plate">
+          <span class="led" aria-hidden="true"></span>
+          <span class="brand">ТЯНЬ-ШАНЬ-86</span>
+          <span class="model">ЭВМ радиообсерватории «Пик» · 3400 м</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
